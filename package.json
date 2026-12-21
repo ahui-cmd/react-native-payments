@@ -1,7 +1,7 @@
 {
   "name": "@react-native-ohos/react-native-payments",
-  "version": "0.8.4-beta.1",
-  "description": "Welcome to the best and most comprehensive library for integrating payments like Apple Pay and Google Pay into your React Native app.",
+  "version": "0.8.4-rc.2",
+  "description": "Welcome to the best and most comprehensive library for integrating payments like Apple Pay and Google Pay into your React Native app, with HarmonyOS support through Huawei Payment Kit.",
   "scripts": {
     "pack": "npm pack",
     "run:packager": "cd examples/native && yarn run:packager",
@@ -97,14 +97,15 @@
   "files": [
     "js",
     "react-native-payments.podspec",
-    "README_en.md",
     "README.OpenSource",
     "CHANGELOG.md",
-    "docs",
     "harmony/rn_payments/src",
     "harmony/rn_payments/Index.ets",
     "harmony/rn_payments/oh-package.json5",
     "harmony/rn_payments/hvigorfile.ts",
-    "harmony/rn_payments/build-profile.json5"
+    "harmony/rn_payments/build-profile.json5",
+    "!build",
+    "README.md",
+    "README_en.md"
   ]
 }

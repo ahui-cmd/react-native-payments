@@ -22,6 +22,7 @@
  * SOFTWARE.
  */
 
-export { RNPaymentsPackage } from './src/main/ets/RNPaymentsPackage';
 import { RNPaymentsPackage } from './src/main/ets/RNPaymentsPackage';
+
+export { RNPaymentsPackage };
 export default RNPaymentsPackage;

@@ -1,6 +1,6 @@
 {
   "name": "@react-native-ohos/react-native-payments",
-  "version": "0.8.4-beta.1",
+  "version": "0.8.4-rc.2",
   "description": "Payment Kit bridge for React Native",
   "main": "Index.ets",
   "license": "MIT",

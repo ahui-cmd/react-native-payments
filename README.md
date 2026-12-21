@@ -4,13 +4,15 @@
   <h1 align="center"> <code>react-native-payments</code> </h1>
 </p>
 
+[English](README_en.md) | **简体中文**
+
 本项目基于 [react-native-payments](https://github.com/naoufal/react-native-payments) 开发。
 
-该第三方库支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-payments`，版本所属关系如下：
+版本所属关系如下：
 
-| 三方库名称 | 三方库版本（npm地址） | 发布信息 | 支持RN版本 | Autolink | 编译API版本 | 社区基线版本 | 源码地址 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| @react-native-ohos/react-native-payments | [~0.8.4 (开发中)](https://www.npmjs.com/package/@react-native-ohos/react-native-payments) | [GitHub Releases](https://github.com/react-native-oh-library/react-native-payments/releases) | 0.72.* / 0.77.* / 0.82.* / 0.84.* | 是 | API12 | 0.8.3 | [master](https://github.com/react-native-oh-library/react-native-payments/tree/master) |
+| 三方库名称                               | 三方库版本（npm地址）                                                                     | 发布信息                                                                                     | 支持RN版本                        | Autolink | 编译API版本 | 社区基线版本 | 源码地址                                                                               |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | --------------------------------- | -------- | ----------- | ------------ | -------------------------------------------------------------------------------------- |
+| @react-native-ohos/react-native-payments | [~0.8.4 (开发中)](https://www.npmjs.com/package/@react-native-ohos/react-native-payments) | [GitHub Releases](https://github.com/react-native-oh-library/react-native-payments/releases) | 0.72.* / 0.77.* / 0.82.* / 0.84.* / 0.86.* | 是       | API12+      | 0.8.3        | [master](https://github.com/react-native-oh-library/react-native-payments/tree/master) |
 
 ## 简介
 
@@ -34,11 +36,11 @@ yarn add @react-native-ohos/react-native-payments
 
 ## Link
 
-|                                      | 是否支持Autolink | RN框架版本 |
-|--------------------------------------|----------------|-----------|
-| ~ 0.8.4                              | 是           |  0.72.* / 0.77.* / 0.82.* / 0.84.*     |
+|         | 是否支持Autolink | RN框架版本                        |
+| ------- | ---------------- | --------------------------------- |
+| ~ 0.8.4 | 是               | 0.72.* / 0.77.* / 0.82.* / 0.84.* / 0.86.* |
 
-使用 Autolink 的工程需要根据该文档配置，Autolink 框架指导文档：https://atomgit.com/CPF-RN/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+使用 Autolink 的工程需要根据该文档配置，Autolink 框架指导文档：https://atomgit.com/CPF-RN/ohos_react_native/blob/main/docs/zh-cn/02-开发/02-开发指南/Autolinking.md 。
 
 如您使用的版本支持 Autolink，并且工程已接入 Autolink，可跳过 ManualLink 配置。应用包名、`app_id`、`client_id` 和网络权限仍按下方 [权限要求](#权限要求) 配置。
 
@@ -51,14 +53,14 @@ yarn add @react-native-ohos/react-native-payments
 
 为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
 
-关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)。
+关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/doccenter-deveco-studio/ide-oh-package-json5#section13977152601510)。
 
-```json
+```json5
 {
   "overrides": {
-    "@rnoh/react-native-openharmony" : "file:../node_modules/@react-native-oh/react-native-harmony/react_native_openharmony.har" // 指向本地 har 包的路径
-    // "@rnoh/react-native-openharmony": "~0.72.38" // ohpm 在线版本
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // 指向源码路径
+    "@rnoh/react-native-openharmony": "file:../node_modules/@react-native-oh/react-native-harmony/react_native_openharmony.har" // 指向本地 har 包的路径
+    // "@rnoh/react-native-openharmony": "~0.86.1" // ohpm 在线版本
+    // "@rnoh/react-native-openharmony": "./react_native_openharmony" // 指向源码路径
   }
 }
 ```
@@ -67,12 +69,12 @@ yarn add @react-native-ohos/react-native-payments
 
 目前有两种方法：
 
-- 通过 har 包引入。
+- 引入 npm 包内置的 harmony 模块目录。
 - 直接链接源码。
 
-方法一：通过 har 包引入（推荐）
+方法一：引入 npm 包内置的 harmony 模块目录（推荐）
 
-> [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
+> [!TIP] harmony 模块目录位于三方库安装路径的 `harmony` 文件夹下（`harmony/rn_payments`）。
 
 打开 `entry/oh-package.json5`，添加以下依赖：
 
@@ -166,6 +168,7 @@ ohpm install
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM: 6.0.0.120 SP7;
 4. RNOH: 0.84.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM: 6.0.0.120 SP7;
+5. RNOH: 0.86.1; SDK: HarmonyOS 26.0.0 Release SDK; IDE: DevEco Studio 26.0.0 Release; ROM:7.0.0.100 SP9;
 
 ### 权限要求
 
@@ -200,9 +203,7 @@ ohpm install
       {
         "name": "ohos.permission.INTERNET",
         "usedScene": {
-          "abilities": [
-            "EntryAbility"
-          ],
+          "abilities": ["EntryAbility"],
           "when": "always"
         }
       }
@@ -217,11 +218,13 @@ ohpm install
 
 > [!WARNING] 使用时 import 的库名不变。
 
-```javascript
+```tsx
 import * as React from "react";
 import { SafeAreaView, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { PaymentRequest } from "react-native-payments";
 
+// 必须换成商户服务端生成的 orderStr：留空时 canMakePayments() 返回 false，show() 抛出 message 以 "NotSupportedError:" 开头的 Error。
+// 沙盒环境的生成步骤见 example/Teststeps.md 第六节。
 const orderStr = "";
 
 const buildRequest = () =>
@@ -287,71 +290,77 @@ export default function PaymentsDemo() {
 - [商户基础支付场景](https://developer.huawei.com/consumer/cn/doc/harmonyOS-Guides/payment-payment-process)
 - [沙盒环境验证](https://developer.huawei.com/consumer/cn/doc/harmonyOS-Guides/payment-sandbox-test)
 
+鸿蒙上有三点行为需要了解：
+
+- 构造 `PaymentRequest` 时不检查是否包含 `huawei-pay` 方法。iOS / Android 在缺少平台支付方式时会在构造时抛错，鸿蒙不会；缺少 `huawei-pay` 或 `orderStr` 时，要到 `canMakePayments()` 返回 `false`、`show()` 抛错才会暴露。
+- 不校验 `gateway` 配置。gateway 只用于 Apple Pay / Google Pay 的 Stripe、Braintree 令牌化，Payment Kit 使用 `orderStr`，没有这项配置。
+- `show()` 结束后请求即关闭，无论成功、失败还是取消。一个 `PaymentRequest` 只能 `show()` 一次，再次支付需要重新创建。
+
 ## 接口说明
 
 > [!TIP] "平台"列表示该属性在原三方库上支持的平台。
 
-> [!TIP] "OpenHarmony平台支持"列为 "是" 表示 OpenHarmony 平台支持该属性；"否" 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+> [!TIP] "OpenHarmony平台支持"列为 "是" 表示 OpenHarmony 平台支持该属性；"否" 则表示不支持；"部分支持" 表示仅实现了功能的一部分。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
 ### 组件
 
-| 名称 | 参数类型 | 必填 | 平台 | OpenHarmony平台支持 | 描述 |
-| --- | --- | --- | --- | --- | --- |
-| ApplePayButton | [ApplePayButtonProps](#ApplePayButtonProps) | 否 | iOS | 否 | Apple Pay 原生按钮，用于发起支付或提示用户添加卡片。 |
+| 名称           | 参数类型                                    | 必填 | 平台 | OpenHarmony平台支持 | 描述                                                 |
+| -------------- | ------------------------------------------- | ---- | ---- | ------------------- | ---------------------------------------------------- |
+| ApplePayButton | [ApplePayButtonProps](#ApplePayButtonProps) | 否   | iOS  | 否                  | Apple Pay 原生按钮，用于发起支付或提示用户添加卡片。 |
 
 ### 属性
 
 #### PaymentRequest
 
-| 名称 | 参数类型 | 默认值 | 必填 | 平台 | OpenHarmony平台支持 | 描述 |
-| --- | --- | --- | --- | --- | --- | --- |
-| id | string | 未传 `details.id` 时自动生成 | 否 | iOS / Android | 是 | 支付请求标识，对应 `details.id` |
-| shippingAddress | PaymentAddress \| null | null | 否 | iOS / Android | 否 | 用户提供的配送地址 |
-| shippingOption | string \| null | null | 否 | iOS | 否 | 用户选中的配送选项标识 |
-| shippingType | string \| null | null | 否 | iOS | 否 | 配送类型：`shipping`、`delivery` 或 `pickup` |
+| 名称            | 参数类型               | 默认值                       | 必填 | 平台          | OpenHarmony平台支持 | 描述                                         |
+| --------------- | ---------------------- | ---------------------------- | ---- | ------------- | ------------------- | -------------------------------------------- |
+| id              | string                 | 未传 `details.id` 时自动生成 | 否   | iOS / Android | 是                  | 支付请求标识，对应 `details.id`              |
+| shippingAddress | PaymentAddress \| null | null                         | 否   | iOS / Android | 否                  | 用户提供的配送地址                           |
+| shippingOption  | string \| null         | null                         | 否   | iOS           | 否                  | 用户选中的配送选项标识                       |
+| shippingType    | string \| null         | null                         | 否   | iOS           | 否                  | 配送类型：`shipping`、`delivery` 或 `pickup` |
 
 #### PaymentResponse
 
-| 名称 | 参数类型 | 默认值 | 必填 | 平台 | OpenHarmony平台支持 | 描述 |
-| --- | --- | --- | --- | --- | --- | --- |
-| requestId | string | 与 `PaymentRequest.id` 相同 | 否 | iOS / Android | 是 | 支付请求标识，取自 `PaymentRequest.id` |
-| methodName | string | huawei-pay | 否 | iOS / Android | 是 | 支付方式名称，值为 `huawei-pay` |
-| details | object | `show()` 成功后写入 | 否 | iOS / Android | partially | 支付结果。仅含 `status: 'submitted'` 与 `requiresServerVerification: true`，不含 `paymentData`、`paymentToken` 或 `getPaymentToken` |
-| shippingAddress | PaymentAddress \| null | null | 否 | iOS / Android | 否 | 配送地址 |
-| shippingOption | string \| null | null | 否 | iOS | 否 | 选中的配送选项标识 |
-| payerName | string \| null | null | 否 | iOS / Android | 否 | 付款人姓名 |
-| payerPhone | string \| null | null | 否 | iOS / Android | 否 | 付款人电话 |
-| payerEmail | string \| null | null | 否 | iOS / Android | 否 | 付款人邮箱 |
+| 名称            | 参数类型               | 默认值                      | 必填 | 平台          | OpenHarmony平台支持 | 描述                                                                                                                                |
+| --------------- | ---------------------- | --------------------------- | ---- | ------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| requestId       | string                 | 与 `PaymentRequest.id` 相同 | 否   | iOS / Android | 是                  | 支付请求标识，取自 `PaymentRequest.id`                                                                                              |
+| methodName      | string                 | huawei-pay                  | 否   | iOS / Android | 是                  | 支付方式名称。iOS 为 `apple-pay`，Android 为 `android-pay`，HarmonyOS 为 `huawei-pay`                                               |
+| details         | object                 | `show()` 成功后写入         | 否   | iOS / Android | 部分支持            | 支付结果。仅含 `status: 'submitted'` 与 `requiresServerVerification: true`，不含 `paymentData`、`paymentToken` 或 `getPaymentToken` |
+| shippingAddress | PaymentAddress \| null | null                        | 否   | iOS / Android | 否                  | 配送地址                                                                                                                            |
+| shippingOption  | string \| null         | null                        | 否   | iOS           | 否                  | 选中的配送选项标识                                                                                                                  |
+| payerName       | string \| null         | null                        | 否   | iOS / Android | 否                  | 付款人姓名                                                                                                                          |
+| payerPhone      | string \| null         | null                        | 否   | iOS / Android | 否                  | 付款人电话                                                                                                                          |
+| payerEmail      | string \| null         | null                        | 否   | iOS / Android | 否                  | 付款人邮箱                                                                                                                          |
 
 #### PaymentRequestUpdateEvent
 
-| 名称 | 参数类型 | 默认值 | 必填 | 平台 | OpenHarmony平台支持 | 描述 |
-| --- | --- | --- | --- | --- | --- | --- |
-| name | string | / | 否 | iOS | 否 | 事件名：`shippingaddresschange` 或 `shippingoptionchange` |
-| target | PaymentRequest | / | 否 | iOS | 否 | 发生变更的 `PaymentRequest` |
+| 名称   | 参数类型       | 默认值 | 必填 | 平台 | OpenHarmony平台支持 | 描述                                                      |
+| ------ | -------------- | ------ | ---- | ---- | ------------------- | --------------------------------------------------------- |
+| name   | string         | /      | 否   | iOS  | 否                  | 事件名：`shippingaddresschange` 或 `shippingoptionchange` |
+| target | PaymentRequest | /      | 否   | iOS  | 否                  | 发生变更的 `PaymentRequest`                               |
 
 #### ApplePayButtonProps
 
-| 名称 | 参数类型 | 默认值 | 必填 | 平台 | OpenHarmony平台支持 | 描述 |
-| --- | --- | --- | --- | --- | --- | --- |
-| type | 'plain' / 'buy' / 'setUp' / 'inStore' / 'donate' | / | 是 | iOS | 否 | 按钮文案。`plain` 仅标志，`buy` 为购买，`setUp` 为添加卡片，`inStore` 为支付，`donate` 为捐赠 |
-| style | 'white' / 'whiteOutline' / 'black' | / | 是 | iOS | 否 | 按钮外观：`white`、`whiteOutline` 或 `black` |
-| onPress | function | / | 是 | iOS | 否 | 点击回调 |
-| width | number | / | 否 | iOS | 否 | 按钮宽度 |
-| height | number | 44 | 否 | iOS | 否 | 按钮高度 |
-| cornerRadius | number | 4 | 否 | iOS | 否 | 按钮圆角 |
+| 名称         | 参数类型                                         | 默认值 | 必填 | 平台 | OpenHarmony平台支持 | 描述                                                                                          |
+| ------------ | ------------------------------------------------ | ------ | ---- | ---- | ------------------- | --------------------------------------------------------------------------------------------- |
+| type         | 'plain' / 'buy' / 'setUp' / 'inStore' / 'donate' | /      | 是   | iOS  | 否                  | 按钮文案。`plain` 仅标志，`buy` 为购买，`setUp` 为添加卡片，`inStore` 为支付，`donate` 为捐赠 |
+| style        | 'white' / 'whiteOutline' / 'black'               | /      | 是   | iOS  | 否                  | 按钮外观：`white`、`whiteOutline` 或 `black`                                                  |
+| onPress      | function                                         | /      | 是   | iOS  | 否                  | 点击回调                                                                                      |
+| width        | number                                           | /      | 否   | iOS  | 否                  | 按钮宽度                                                                                      |
+| height       | number                                           | 44     | 否   | iOS  | 否                  | 按钮高度                                                                                      |
+| cornerRadius | number                                           | 4      | 否   | iOS  | 否                  | 按钮圆角                                                                                      |
 
 ### API
 
-| 名称 | 类型 | 参数类型 | 返回值 | 必填 | 平台 | OpenHarmony平台支持 | 描述 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| show | function | / | Promise\<PaymentResponse\> | 否 | iOS / Android | partially | 用服务端 `orderStr` 拉起收银台，用户确认后返回 `PaymentResponse`。成功时 `details.status` 固定为 `submitted`，不能作为结算结果。请求付款人或配送信息时抛出 `NotSupportedError` |
-| canMakePayments | function | / | Promise\<boolean\> | 否 | iOS / Android | partially | 只检查桥接、`PaymentService` 系统能力与 `orderStr` 是否存在，不校验订单有效性，也不检查用户是否已绑卡。请求付款人或配送信息时返回 `false` |
-| canMakePaymentsUsingNetworks | function | networks | Promise\<boolean\> | 否 | iOS | 否 | 静态方法。判断 Apple Pay 中是否有与传入卡组织匹配的卡片 |
-| abort | function | / | Promise\<void\> | 否 | iOS | 否 | 关闭支付界面 |
-| addEventListener | function | eventName, fn | void | 否 | iOS | 否 | 注册 `shippingaddresschange` 或 `shippingoptionchange` 回调 |
-| updateWith | function | details | Promise\<void\> | 否 | iOS | 否 | 用新的支付明细更新当前请求 |
-| complete | function | paymentStatus | Promise\<void\> | 否 | iOS / Android | 是 | 按 `success`、`fail` 或 `unknown` 结束本次响应 |
+| 名称                         | 所属类                    | 类型     | 参数类型                                                        | 返回值                     | 必填 | 平台          | OpenHarmony平台支持 | 描述                                                                                                                                                                                                          |
+| ---------------------------- | ------------------------- | -------- | --------------------------------------------------------------- | -------------------------- | ---- | ------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| show                         | PaymentRequest            | function | /                                                               | Promise\<PaymentResponse\> | 否   | iOS / Android | 部分支持            | 用服务端 `orderStr` 拉起收银台，用户确认后返回 `PaymentResponse`。成功时 `details.status` 固定为 `submitted`，不能作为结算结果。请求付款人或配送信息时抛出 `Error`，其 `message` 以 `NotSupportedError:` 开头 |
+| canMakePayments              | PaymentRequest            | function | /                                                               | Promise\<boolean\>         | 否   | iOS / Android | 部分支持            | 只检查桥接、`PaymentService` 系统能力与 `orderStr` 是否存在，不校验订单有效性，也不检查用户是否已绑卡。请求付款人或配送信息时返回 `false`                                                                     |
+| canMakePaymentsUsingNetworks | PaymentRequest            | function | usingNetworks: Array\<string\>                                  | Promise\<boolean\>         | 否   | iOS           | 否                  | 静态方法。判断 Apple Pay 中是否有与传入卡组织匹配的卡片                                                                                                                                                       |
+| abort                        | PaymentRequest            | function | /                                                               | Promise\<void\>            | 否   | iOS           | 否                  | 关闭支付界面                                                                                                                                                                                                  |
+| addEventListener             | PaymentRequest            | function | eventName, fn                                                   | void                       | 否   | iOS           | 否                  | 注册 `shippingaddresschange` 或 `shippingoptionchange` 回调                                                                                                                                                   |
+| updateWith                   | PaymentRequestUpdateEvent | function | PaymentDetailsUpdate \| (() => Promise\<PaymentDetailsUpdate\>) | Promise\<any\>             | 否   | iOS           | 否                  | 用新的支付明细更新当前请求。入参可以是 `PaymentDetailsUpdate` 对象，或返回 `Promise\<PaymentDetailsUpdate\>` 的函数                                                                                           |
+| complete                     | PaymentResponse           | function | paymentStatus                                                   | Promise\<void\>            | 否   | iOS / Android | 是                  | 按 `success`、`fail` 或 `unknown` 结束本次响应                                                                                                                                                                |
 
 ## 遗留问题
 
@@ -400,4 +409,4 @@ export default function PaymentsDemo() {
 
 ## 开源协议
 
-本项目基于 [MIT License](https://github.com/naoufal/react-native-payments/blob/master/LICENSE)，请自由地享受和参与开源。
+本项目基于 [MIT License](https://github.com/naoufal/react-native-payments/blob/master/package.json)，请自由地享受和参与开源。
